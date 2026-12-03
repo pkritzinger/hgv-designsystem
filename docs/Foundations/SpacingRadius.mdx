@@ -1,0 +1,48 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Foundations/Spacing & Radius" />
+
+export const spaces = [[0,0],[1,4],[2,8],[3,12],[4,16],[5,20],[6,24],[7,28],[8,32],[9,36],[10,40],[11,44],[12,48],[14,56],[16,64],[20,80],[24,96],[28,112],[32,128],[36,144],[40,160],[44,176],[48,192],[52,208],[56,224],[60,240],[64,256],[72,288],[80,320],[96,384]];
+export const radii = [['sm', 8], ['md', 16], ['lg', 24], ['xl', 32], ['2xl', 40]];
+
+# Spacing & Radius
+
+## Spacing
+
+Figma collection *Spacing*. 1 step = 4px. Use for padding, margin and gap.
+
+<div>
+  {spaces.map(([n, px]) => (
+    <div key={n} style={{ display: 'grid', gridTemplateColumns: '120px 60px 1fr', alignItems: 'center', gap: 12, padding: '4px 0' }}>
+      <code>--space-{n}</code>
+      <span style={{ opacity: 0.6, fontSize: 12 }}>{px}px</span>
+      <div style={{ height: 12, width: `var(--space-${n})`, background: 'var(--color-primary)', borderRadius: 2 }} />
+    </div>
+  ))}
+</div>
+
+## Radius
+
+Figma *Theme* → `radius/*`.
+
+<div style={{ display: 'flex', gap: 24, flexWrap: 'wrap' }}>
+  {radii.map(([n, px]) => (
+    <div key={n} style={{ textAlign: 'center' }}>
+      <div style={{ width: 96, height: 96, background: 'var(--color-card)', border: '1px solid var(--color-border)', borderRadius: `var(--radius-${n})` }} />
+      <code>--radius-{n}</code>
+      <div style={{ opacity: 0.6, fontSize: 12 }}>{px}px</div>
+    </div>
+  ))}
+</div>
+
+## Breakpoints
+
+Figma *Theme* → `breakpoint/*`. Use the px values directly in media queries.
+
+| Name | Min width |
+| --- | --- |
+| `sm` | 640px |
+| `md` | 768px |
+| `lg` | 1024px |
+| `xl` | 1280px |
+| `2xl` | 1536px |

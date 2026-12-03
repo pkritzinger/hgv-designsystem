@@ -1,0 +1,24 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Introduction" />
+
+# Design System
+
+Static HTML + CSS reference of our components, built 1:1 from Figma.
+It is a **spec**, not a runtime library: copy the markup and CSS, or rebuild it in your framework of choice.
+
+## Where to find what
+
+| What | Where |
+| --- | --- |
+| Design tokens (colors, type, spacing, radius) | `tokens/tokens.css` |
+| Component CSS | `components/<name>/<name>.css` |
+| Markup for every variant & state | `components/<name>/<name>.stories.js` → "Show code" in Docs |
+| Dev specs (anatomy, tokens, states, a11y, Figma link) | `components/<name>/<name>.mdx` |
+| Conventions for AI agents | `AGENTS.md` |
+
+## Conventions
+
+- Component CSS uses **only** token variables, never raw values.
+- Class naming follows BEM: `.block`, `.block__element`, `.block--modifier`.
+- Every component documents its Figma source link.

@@ -1,0 +1,31 @@
+/*
+ * Text styles — 1:1 with Figma text styles. Class = Figma style name with "/" → "-".
+ *   Figma "text-sm/medium"     → .text-sm-medium
+ *   Figma "custom/heading-md"  → .heading-md   (responsive: Mobile / Desktop sizes)
+ * Letter-spacing is 0 and text-case is original for all styles.
+ */
+
+/* Body — Inter */
+.text-xs-normal   { font-family: var(--font-body); font-size: var(--text-xs);   line-height: var(--text-xs-lh);   font-weight: var(--font-weight-normal); }
+.text-xs-medium   { font-family: var(--font-body); font-size: var(--text-xs);   line-height: var(--text-xs-lh);   font-weight: var(--font-weight-medium); }
+.text-sm-normal   { font-family: var(--font-body); font-size: var(--text-sm);   line-height: var(--text-sm-lh);   font-weight: var(--font-weight-normal); }
+.text-sm-medium   { font-family: var(--font-body); font-size: var(--text-sm);   line-height: var(--text-sm-lh);   font-weight: var(--font-weight-medium); }
+.text-base-normal { font-family: var(--font-body); font-size: var(--text-base); line-height: var(--text-base-lh); font-weight: var(--font-weight-normal); }
+.text-base-italic { font-family: var(--font-body); font-size: var(--text-base); line-height: var(--text-base-lh); font-weight: var(--font-weight-normal); font-style: italic; }
+.text-base-medium { font-family: var(--font-body); font-size: var(--text-base); line-height: var(--text-base-lh); font-weight: var(--font-weight-medium); }
+.text-lg-normal   { font-family: var(--font-body); font-size: var(--text-lg);   line-height: var(--text-lg-lh);   font-weight: var(--font-weight-normal); }
+
+/* Display — Massilia (note: from text-lg/medium upward the family switches to the heading font) */
+.text-lg-medium  { font-family: var(--font-heading); font-size: var(--text-lg);  line-height: var(--text-lg-lh);  font-weight: var(--font-weight-medium); }
+.text-xl-medium  { font-family: var(--font-heading); font-size: var(--text-xl);  line-height: var(--text-xl-lh);  font-weight: var(--font-weight-medium); }
+.text-2xl-medium { font-family: var(--font-heading); font-size: var(--text-2xl); line-height: var(--text-2xl-lh); font-weight: var(--font-weight-medium); }
+.text-3xl-medium { font-family: var(--font-heading); font-size: var(--text-3xl); line-height: var(--text-3xl-lh); font-weight: var(--font-weight-medium); }
+.text-4xl-medium { font-family: var(--font-heading); font-size: var(--text-4xl); line-height: var(--text-4xl-lh); font-weight: var(--font-weight-medium); }
+.text-5xl-medium { font-family: var(--font-heading); font-size: var(--text-5xl); line-height: var(--text-5xl-lh); font-weight: var(--font-weight-medium); }
+
+/* Responsive headings — Figma "custom/heading-*" */
+.heading-sm  { font-family: var(--font-heading); font-size: var(--heading-sm);  line-height: var(--heading-sm-lh);  font-weight: var(--font-weight-medium); }
+.heading-md  { font-family: var(--font-heading); font-size: var(--heading-md);  line-height: var(--heading-md-lh);  font-weight: var(--font-weight-medium); }
+.heading-lg  { font-family: var(--font-heading); font-size: var(--heading-lg);  line-height: var(--heading-lg-lh);  font-weight: var(--font-weight-medium); }
+.heading-xl  { font-family: var(--font-heading); font-size: var(--heading-xl);  line-height: var(--heading-xl-lh);  font-weight: var(--font-weight-medium); }
+.heading-2xl { font-family: var(--font-heading); font-size: var(--heading-2xl); line-height: var(--heading-2xl-lh); font-weight: var(--font-weight-medium); }

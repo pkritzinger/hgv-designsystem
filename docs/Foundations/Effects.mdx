@@ -1,0 +1,50 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Foundations/Effects" />
+
+export const Box = ({ token, theme = 'light', style = {} }) => (
+  <div data-theme={theme} style={{ background: 'var(--color-bg)', padding: 24, borderRadius: 12 }}>
+    <div style={{ width: 120, height: 80, background: 'var(--color-card)', borderRadius: 'var(--radius-sm)', boxShadow: `var(${token})`, ...style }} />
+    <code style={{ display: 'block', marginTop: 12, color: 'var(--color-fg)' }}>{token}</code>
+  </div>
+);
+
+# Effects
+
+## Shadows
+
+Figma effect styles `shadow/sm|md|lg`: stacked layers at 5% `neutral-950` plus a 1px outline.
+The CSS uses `--color-box-shadow` and `--color-box-shadow-outline`, so in **dark mode the shadow goes away and only the outline (neutral-800) is left**, following the Figma semantic variables.
+
+<div style={{ display: 'flex', gap: 16, flexWrap: 'wrap' }}>
+  <Box token="--shadow-sm" />
+  <Box token="--shadow-md" />
+  <Box token="--shadow-lg" />
+</div>
+<div style={{ display: 'flex', gap: 16, flexWrap: 'wrap', marginTop: 16 }}>
+  <Box token="--shadow-sm" theme="dark" />
+  <Box token="--shadow-md" theme="dark" />
+  <Box token="--shadow-lg" theme="dark" />
+</div>
+
+## Focus rings
+
+Figma effect styles `focus/default|input|primary`: a solid 4px ring (spread, no blur). Apply on `:focus-visible`.
+
+```css
+.button:focus-visible { outline: none; box-shadow: var(--focus-primary); }
+```
+
+<div style={{ display: 'flex', gap: 16, flexWrap: 'wrap' }}>
+  <Box token="--focus-default" />
+  <Box token="--focus-input" />
+  <Box token="--focus-primary" />
+  <Box token="--focus-primary" theme="dark" />
+</div>
+
+## Gradient
+
+Figma paint styles `gradient` / `image-gradient`: `neutral-100` fading from transparent to solid along an eased curve.
+
+<div style={{ height: 120, borderRadius: 12, background: 'var(--gradient-fade), linear-gradient(45deg, var(--neutral-700), var(--yellow-400))', backgroundBlendMode: 'normal' }} />
+<code>--gradient-fade</code>

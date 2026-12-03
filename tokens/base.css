@@ -1,0 +1,30 @@
+/* Minimal base styles applied around every component. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: var(--text-base-lh);
+  font-weight: var(--font-weight-normal);
+  color: var(--color-fg);
+  background: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+/*
+ * Massilia (heading font) — licensed font, files not in repo yet.
+ * Drop the .woff2 files into tokens/fonts/ and uncomment:
+ *
+ * @font-face {
+ *   font-family: 'Massilia Trial';
+ *   src: url('./fonts/Massilia-Medium.woff2') format('woff2');
+ *   font-weight: 500;
+ *   font-style: normal;
+ *   font-display: swap;
+ * }
+ */

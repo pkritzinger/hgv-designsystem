@@ -1,0 +1,99 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as CalendarStories from './calendar.stories.js';
+
+<Meta of={CalendarStories} />
+
+# Calendar
+
+Date picker for a single day or a date range. Comes as a single month (with month and year pickers) or a two-month range view.
+**Figma:** [Component/Calendar](https://www.figma.com/design/jBcdhFBlFM9zJxmqP2cqnO/HGV---Design-System?node-id=610-12727): `Component/Calendar/Day`, `Component/Calendar/Month`, `Component/Calendar`
+**Files:** `components/calendar/calendar.css` · `calendar.stories.js` (`renderCalendar()`) · `assets/chevron-*.svg`
+**Depends on:** [Button](?path=/docs/components-button--docs) (`components/button/button.css`). Every day, nav arrow and picker is a Button.
+
+<Canvas of={CalendarStories.Playground} />
+<Controls of={CalendarStories.Playground} />
+
+## Anatomy
+
+```html
+<div class="calendar">
+  <div class="calendar__header">
+    <button class="button button--ghost button--xs calendar__nav calendar__nav--prev" aria-label="Vorheriger Monat">…chevron-left…</button>
+    <div class="calendar__pickers">
+      <button class="button button--link button--sm">Nov …chevron-down…</button>
+      <button class="button button--link button--sm">2026 …chevron-down…</button>
+    </div>
+    <button class="button button--ghost button--xs calendar__nav calendar__nav--next" aria-label="Nächster Monat">…chevron-right…</button>
+  </div>
+  <table class="calendar__grid" role="grid">
+    <thead><tr><th class="calendar__weekday" abbr="Montag">Mo</th> …</tr></thead>
+    <tbody>
+      <tr>
+        <td class="calendar__day is-range-start" aria-selected="true">
+          <button class="button button--primary button--xs calendar__day-button" aria-label="Dienstag, 17. November 2026" aria-pressed="true">
+            <span class="button__label">17</span>
+          </button>
+        </td> …
+      </tr>
+    </tbody>
+  </table>
+</div>
+```
+
+| Part | Figma | Spec |
+| --- | --- | --- |
+| Root | `Component/Calendar` | Vertical, gap 20px, width 280px (7 × 40) |
+| Header | `Header` | Height 40px, space-between |
+| Nav arrows | Button Ghost xs, icon only | 40 × 40, chevron 20px in `--color-muted-fg` |
+| Month / Year picker | Button Link sm + right icon | `text-sm/medium`, chevron-down 20px muted, 16px apart |
+| Weekday row | text in `Component/Calendar/Month` | Height 32px, `text-xs/medium`, `--color-muted-fg`, centered |
+| Day | `Component/Calendar/Day` | 40 × 40 cell holding a Button xs (circle, radius 32px), `text-sm/medium` |
+
+## Day variants
+
+<Canvas of={CalendarStories.DayVariants} />
+
+| Figma variant | Cell class | Day button | Cell background |
+| --- | --- | --- | --- |
+| Default | — | `.button--ghost` | none |
+| Active Body | `.is-range-body` | `.button--ghost` | full cell `--color-secondary` |
+| Active | `.is-selected` | `.button--primary` | none |
+| Active Head | `.is-range-start` | `.button--primary` | right half (20px) `--color-secondary` |
+| Active Tail | `.is-range-end` | `.button--primary` | left half (20px) `--color-secondary` |
+| Outside month | `.is-outside` | button opacity 50%, never primary | `.is-range-body` on **all** padding days on a side if the range runs past that month edge |
+
+The range band goes edge to edge across row breaks (no rounding at the end of a week), like in Figma.
+Hover and focus come from the Button: ghost hover = `--color-secondary` + 10% `--color-bg`, keyboard focus = 4px `--color-ring`.
+
+## Single day & range
+
+<Canvas of={CalendarStories.SingleDay} />
+<Canvas of={CalendarStories.Range} />
+
+## Two months
+
+Two columns 20px apart (580px total). Each month has a centered title (`text-sm/medium`, `--color-secondary-fg`). The prev arrow is on the left month, the next arrow on the right.
+
+<Canvas of={CalendarStories.TwoMonths} />
+
+## Localization
+
+**Default: German (`de-DE`), week starts on Monday.** This was decided on purpose and differs from Figma, which is drawn in English with a Sunday start.
+Weekday names (Mo, Di, Mi …), month names (Nov., November 2026) and the button labels (Vorheriger Monat, Nächster Monat, Monat, Jahr) all follow `locale`.
+`renderCalendar()` takes `locale` and `weekStartsOn` for other markets. The English/Sunday version looks like this:
+
+<Canvas of={CalendarStories.EnglishSundayStart} />
+
+## Accessibility
+
+- The grid is a `<table role="grid">` labelled by the header. Weekday headers have the full name in `abbr`.
+- Each day button has a full-date `aria-label`. Selected days get `aria-pressed="true"`, and range cells get `aria-selected="true"`.
+- **Roving tabindex:** only one day has `tabindex="0"` (the selected day, or today, or the 1st). All others are `-1`.
+- **Keyboard (to implement in the app):** ←/→ = ±1 day, ↑/↓ = ±1 week, Home/End = start/end of week, PageUp/PageDown = ±1 month, Enter/Space = select. Changing month updates the header, which is `aria-live="polite"`.
+- Outside-month days are muted at 50% but stay selectable (they move the view to that month).
+
+## Implementation notes
+
+- This is a **static reference**: `renderCalendar()` outputs the HTML for any month or range. Selection logic, the pickers' dropdowns and keyboard handling belong in the app.
+- Cell size is a single variable, `--calendar-cell` (40px). Change it to scale the whole calendar.
+- Figma's Month component reserves 6 rows. The code renders only the weeks a month needs (5 or 6), as the Figma examples show.

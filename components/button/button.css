@@ -1,0 +1,204 @@
+/*
+ * Button — Figma "Component/Button" (HGV - Design System, node 466:12159)
+ *
+ * Markup:
+ *   <button class="button button--primary button--md" type="button">
+ *     <span class="button__icon" aria-hidden="true"><svg…/></span>
+ *     <span class="button__label">Label</span>
+ *     <span class="button__icon button__icon--right" aria-hidden="true"><svg…/></span>
+ *   </button>
+ *
+ * Variants:  --primary | --secondary | --ghost | --link
+ * Sizes:     --lg | --md | --sm | --xs      (link: --md | --sm only)
+ * States:    :hover  :focus-visible  :active  :disabled  .is-loading
+ *            .is-hover / .is-focus / .is-pressed / .is-disabled  → force a state (docs only)
+ */
+
+.button {
+  /* Per-variant hooks */
+  --button-bg: transparent;
+  --button-bg-hover: transparent;
+  --button-bg-focus: transparent;
+  --button-fg: var(--color-secondary-fg);
+  /* Per-size hooks */
+  --button-padding: var(--space-4);
+  --button-icon-size: 1.5rem;
+  --button-font-size: var(--text-base);
+  --button-line-height: var(--text-base-lh);
+
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1); /* 4px */
+  padding: var(--button-padding);
+  border: 0;
+  border-radius: var(--radius-xl); /* 32px → always a pill */
+  background: var(--button-bg);
+  color: var(--button-fg);
+  font-family: var(--font-body);
+  font-size: var(--button-font-size);
+  line-height: var(--button-line-height);
+  font-weight: var(--font-weight-medium);
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color 150ms ease,
+    color 150ms ease,
+    box-shadow 150ms ease,
+    opacity 150ms ease;
+}
+
+.button__label {
+  display: inline-flex;
+  align-items: center;
+  padding-inline: var(--space-1); /* 4px — label sits 8px from icons in total */
+}
+
+.button__icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  width: var(--button-icon-size);
+  height: var(--button-icon-size);
+}
+
+.button__icon svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* ───────── Sizes ───────── */
+/* Height = padding × 2 + icon (or line-height). lg 64 · md 56 · sm 48 · xs 40 */
+.button--lg {
+  --button-padding: var(--space-5); /* 20px */
+}
+.button--md {
+  --button-padding: var(--space-4); /* 16px */
+}
+.button--sm {
+  --button-padding: 0.875rem; /* 14px — no spacing token in Figma */
+  --button-icon-size: 1.25rem;
+  --button-font-size: var(--text-sm);
+  --button-line-height: var(--text-sm-lh);
+}
+.button--xs {
+  --button-padding: 0.625rem; /* 10px — no spacing token in Figma */
+  --button-icon-size: 1.25rem;
+  --button-font-size: var(--text-sm);
+  --button-line-height: var(--text-sm-lh);
+}
+
+/* ───────── Variants ───────── */
+/* Hover = base color with a 10% overlay of --color-bg (Figma: fill + bg/90 layer) */
+.button--primary {
+  --button-bg: var(--color-primary);
+  --button-bg-hover: color-mix(in srgb, var(--color-primary), var(--color-bg) 10%);
+  --button-bg-focus: var(--color-primary);
+  --button-fg: var(--color-primary-fg);
+}
+
+.button--secondary {
+  --button-bg: var(--color-secondary);
+  --button-bg-hover: color-mix(in srgb, var(--color-secondary), var(--color-bg) 10%);
+  --button-bg-focus: var(--color-secondary);
+  --button-fg: var(--color-secondary-fg);
+}
+
+.button--ghost {
+  --button-bg: transparent;
+  --button-bg-hover: color-mix(in srgb, var(--color-secondary), var(--color-bg) 10%);
+  --button-bg-focus: var(--color-secondary);
+  --button-fg: var(--color-secondary-fg);
+}
+
+.button--link {
+  --button-padding: 0;
+  --button-fg: var(--color-secondary-fg);
+  gap: var(--space-2); /* 8px */
+  border-radius: 0;
+}
+.button--link .button__label {
+  padding-inline: 0;
+}
+
+/* ───────── States ───────── */
+.button:hover,
+.button.is-hover {
+  background: var(--button-bg-hover);
+}
+
+.button:focus-visible,
+.button.is-focus {
+  outline: none;
+  background: var(--button-bg-focus);
+  box-shadow: var(--focus-default); /* 4px ring, --color-ring */
+}
+
+.button:active,
+.button.is-pressed {
+  opacity: 0.7;
+}
+
+.button:disabled,
+.button.is-disabled,
+.button.is-loading {
+  opacity: 0.5;
+  cursor: not-allowed;
+  background: var(--button-bg);
+  box-shadow: none;
+}
+.button.is-loading {
+  cursor: progress;
+}
+
+/* Link: no fill; hover tints the text, focus draws a ring 4px outside the content */
+.button--link:hover,
+.button--link.is-hover {
+  background: none;
+  color: color-mix(in srgb, var(--button-fg), var(--color-bg) 10%);
+}
+.button--link:focus-visible,
+.button--link.is-focus {
+  background: none;
+  box-shadow: none;
+}
+.button--link:focus-visible::after,
+.button--link.is-focus::after {
+  content: '';
+  position: absolute;
+  inset: -0.5rem; /* 8px */
+  border: 4px solid var(--color-ring);
+  border-radius: 1.25rem; /* 20px */
+  pointer-events: none;
+}
+.button--link:disabled,
+.button--link.is-disabled,
+.button--link.is-loading {
+  background: none;
+  color: var(--button-fg);
+}
+
+/* Loading: spinner replaces the left icon, right icon is hidden */
+.button.is-loading .button__icon--right {
+  display: none;
+}
+.button__spinner svg {
+  animation: button-spin 1s linear infinite;
+}
+@keyframes button-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .button__spinner svg {
+    animation-duration: 3s;
+  }
+  .button {
+    transition: none;
+  }
+}

@@ -1,0 +1,83 @@
+import { Meta, ColorPalette, ColorItem } from '@storybook/addon-docs/blocks';
+
+<Meta title="Foundations/Colors" />
+
+export const semantic = [
+  ['Base', ['bg', 'fg', 'border']],
+  ['Primary', ['primary', 'primary-fg', 'primary-muted', 'primary-20']],
+  ['Secondary & accent', ['secondary', 'secondary-fg', 'accent', 'accent-fg']],
+  ['Muted', ['muted', 'muted-fg', 'dimmed-fg']],
+  ['Surfaces', ['card', 'card-fg', 'card-border', 'popover', 'popover-fg', 'elevated', 'elevated-fg']],
+  ['Input', ['input', 'input-accent', 'ring-input']],
+  ['Emphasis', ['emphasized', 'deco']],
+  ['Destructive', ['destructive', 'destructive-fg']],
+  ['Focus', ['ring', 'ring-primary', 'ring-offset']],
+  ['Overlay & shadow', ['backdrop', 'box-shadow', 'box-shadow-outline']],
+  ['Charts', ['chart-1', 'chart-2', 'chart-3', 'chart-4', 'chart-5', 'chart-1-comparison', 'chart-benchmark']],
+  ['Custom', ['tab-bar-bg', 'tab-bar-border', 'image-border', 'image-fg', 'image-muted-fg']],
+];
+
+export const checker = 'repeating-conic-gradient(#ccc 0 25%, #fff 0 50%) 0 0 / 12px 12px';
+
+export const Swatch = ({ name, theme }) => (
+  <div data-theme={theme} style={{ background: 'var(--color-bg)', padding: 8, borderRadius: 8 }}>
+    <div style={{ height: 40, borderRadius: 6, background: checker, overflow: 'hidden', border: '1px solid rgba(0,0,0,.08)' }}>
+      <div style={{ height: '100%', background: `var(--color-${name})` }} />
+    </div>
+  </div>
+);
+
+export const SemanticTable = () => (
+  <table style={{ width: '100%', borderCollapse: 'collapse' }}>
+    <thead>
+      <tr>
+        <th style={{ textAlign: 'left' }}>Token</th>
+        <th style={{ textAlign: 'left', width: '28%' }}>Light</th>
+        <th style={{ textAlign: 'left', width: '28%' }}>Dark</th>
+      </tr>
+    </thead>
+    <tbody>
+      {semantic.flatMap(([group, names]) => [
+        <tr key={group}><td colSpan={3} style={{ paddingTop: 16 }}><strong>{group}</strong></td></tr>,
+        ...names.map((n) => (
+          <tr key={n}>
+            <td><code>--color-{n}</code></td>
+            <td><Swatch name={n} theme="light" /></td>
+            <td><Swatch name={n} theme="dark" /></td>
+          </tr>
+        )),
+      ])}
+    </tbody>
+  </table>
+);
+
+# Colors
+
+Two layers, mirroring Figma:
+
+1. **Primitives** (Figma collection *Colors*): raw palette. Never used directly in components.
+2. **Semantic** (Figma collections *Theme* + *Mode*): `--color-*` tokens with Light and Dark values. **Components use only these.**
+
+Dark mode: set `data-theme="dark"` on `<html>` (or any container). Use the **Theme** toolbar button to switch stories.
+
+## Semantic tokens
+
+<SemanticTable />
+
+### Opacity scales `--color-fg-N` / `--color-bg-N`
+
+Figma `fg/N` and `bg/N`. **N is the transparency**, not the opacity: `fg-5` = 95% opaque, `fg-95` = 5% opaque, `fg-100` = transparent.
+
+<ColorPalette>
+  <ColorItem title="fg-N" subtitle="fg-0 … fg-100" colors={Object.fromEntries([0,5,10,20,30,40,50,60,70,80,90,95,100].map((n) => [n, `var(--color-fg-${n})`]))} />
+  <ColorItem title="bg-N" subtitle="bg-0 … bg-100" colors={Object.fromEntries([0,5,10,20,30,40,50,60,70,80,90,95,100].map((n) => [n, `var(--color-bg-${n})`]))} />
+</ColorPalette>
+
+## Primitives
+
+<ColorPalette>
+  <ColorItem title="Base" subtitle="--white, --black…" colors={{ white: '#ffffff', 'white-60': '#ffffff99', 'white-80': '#ffffffcc', black: '#000000', transparent: '#ffffff00' }} />
+  <ColorItem title="Neutral" subtitle="--neutral-*" colors={{ 50: '#f4f5f6', 100: '#e4e8e6', 200: '#c6d2ce', 300: '#a3b8b0', 400: '#799a8e', 500: '#5a7c71', 600: '#436057', 700: '#35504a', 800: '#2b4542', 900: '#203734', 950: '#102321' }} />
+  <ColorItem title="Yellow" subtitle="--yellow-*" colors={{ 50: '#fefee8', 100: '#fefec3', 200: '#fef98a', 300: '#fdef47', 400: '#fadf18', 500: '#eac508', 600: '#ca9a04', 700: '#a16f07', 800: '#85570e', 900: '#714712', 950: '#422506' }} />
+  <ColorItem title="Destructive" subtitle="--destructive-*" colors={{ 50: '#fef2f2', 100: '#ffe2e2', 200: '#ffc9c9', 300: '#ffa2a2', 400: '#ff6467', 500: '#fb2c36', 600: '#e7000b', 700: '#c10007', 800: '#9f0712', 900: '#82181a', 950: '#460809' }} />
+</ColorPalette>

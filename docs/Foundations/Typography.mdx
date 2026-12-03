@@ -1,0 +1,67 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Foundations/Typography" />
+
+export const styles = [
+  ['text-xs-normal', 'Inter 400', '12 / 16'],
+  ['text-xs-medium', 'Inter 500', '12 / 16'],
+  ['text-sm-normal', 'Inter 400', '14 / 20'],
+  ['text-sm-medium', 'Inter 500', '14 / 20'],
+  ['text-base-normal', 'Inter 400', '16 / 24'],
+  ['text-base-italic', 'Inter 400 italic', '16 / 24'],
+  ['text-base-medium', 'Inter 500', '16 / 24'],
+  ['text-lg-normal', 'Inter 400', '20 / 28'],
+  ['text-lg-medium', 'Massilia 500', '20 / 28'],
+  ['text-xl-medium', 'Massilia 500', '24 / 32'],
+  ['text-2xl-medium', 'Massilia 500', '32 / 36'],
+  ['text-3xl-medium', 'Massilia 500', '40 / 40'],
+  ['text-4xl-medium', 'Massilia 500', '52 / 52'],
+  ['text-5xl-medium', 'Massilia 500', '64 / 64'],
+];
+
+export const headings = [
+  ['heading-sm', '24 / 32', '32 / 36'],
+  ['heading-md', '32 / 36', '40 / 40'],
+  ['heading-lg', '40 / 40', '52 / 52'],
+  ['heading-xl', '52 / 52', '64 / 64'],
+  ['heading-2xl', '64 / 64', '64 / 64'],
+];
+
+export const Row = ({ cls, meta }) => (
+  <div style={{ display: 'grid', gridTemplateColumns: '200px 1fr', gap: 16, alignItems: 'baseline', padding: '12px 0', borderBottom: '1px solid var(--color-border)' }}>
+    <div>
+      <code>.{cls}</code>
+      <div style={{ fontSize: 12, opacity: 0.6 }}>{meta}</div>
+    </div>
+    <div className={cls} style={{ color: 'var(--color-fg)' }}>Gemeinsam unterwegs</div>
+  </div>
+);
+
+# Typography
+
+| Token | Value |
+| --- | --- |
+| `--font-body` | Inter |
+| `--font-heading` | Massilia Trial ⚠️ font files not yet in the repo, so it falls back to the system font |
+| `--font-weight-normal` / `--font-weight-medium` | 400 / 500 |
+
+Every Figma text style is a CSS class (`tokens/typography.css`). Figma `text-sm/medium` → `.text-sm-medium`.
+Letter spacing is always 0.
+
+## Text styles
+
+{styles.map(([c, f, s]) => <Row key={c} cls={c} meta={`${f} · ${s}px`} />)}
+
+## Responsive headings
+
+Figma `custom/heading-*` with Typography modes **Mobile** and **Desktop**. Desktop sizes apply from **768px** (`md`).
+
+| Class | Mobile (px) | Desktop ≥ 768px (px) |
+| --- | --- | --- |
+| `.heading-sm` | 24 / 32 | 32 / 36 |
+| `.heading-md` | 32 / 36 | 40 / 40 |
+| `.heading-lg` | 40 / 40 | 52 / 52 |
+| `.heading-xl` | 52 / 52 | 64 / 64 |
+| `.heading-2xl` | 64 / 64 | 64 / 64 |
+
+{headings.map(([c, m, d]) => <Row key={c} cls={c} meta={`${m} → ${d}px`} />)}

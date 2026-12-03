@@ -1,0 +1,102 @@
+import { Meta, Canvas, Controls, Source } from '@storybook/addon-docs/blocks';
+import * as ButtonStories from './button.stories.js';
+
+<Meta of={ButtonStories} />
+
+# Button
+
+Triggers an action. Pill-shaped, with optional leading and trailing icons.
+**Figma:** [Component/Button](https://www.figma.com/design/jBcdhFBlFM9zJxmqP2cqnO/HGV---Design-System?node-id=610-11039) (component set `466:12159`)
+**Files:** `components/button/button.css` · `button.stories.js` · `assets/icon-placeholder.svg` · `assets/icon-loading.svg`
+
+<Canvas of={ButtonStories.Playground} />
+<Controls of={ButtonStories.Playground} />
+
+## Anatomy
+
+```html
+<button class="button button--primary button--md" type="button">
+  <span class="button__icon" aria-hidden="true"><svg>…</svg></span>          <!-- Left Icon (optional) -->
+  <span class="button__label">Label</span>                                 <!-- Label (optional)     -->
+  <span class="button__icon button__icon--right" aria-hidden="true"><svg>…</svg></span> <!-- Right Icon (optional) -->
+</button>
+```
+
+| Part | Figma layer | Notes |
+| --- | --- | --- |
+| Container | `Component/Button` | Horizontal auto-layout, centered, gap 4px (link: 8px), radius 32px (link: 0) |
+| Left / Right icon | `Left Icon` / `Right Icon` (instance swap, default `Token/Icon/Solid/Placeholder`) | Inline SVG using `currentColor`, sized by the button size |
+| Label | `Label` | Wrapper has 4px horizontal padding (link: 0), so icon to text = 8px |
+| Spinner | `Token/Icon/Outline/Loading` | Replaces the left icon in Loading. Right icon is hidden. Rotates 1s linear. |
+
+## Figma properties → code
+
+| Figma property | Values | Code |
+| --- | --- | --- |
+| Variant | Primary · Secondary · Ghost · Link | `.button--primary` · `--secondary` · `--ghost` · `--link` |
+| Size | lg · md · sm · xs | `.button--lg` · `--md` · `--sm` · `--xs` (Link: md, sm only) |
+| State | Idle · Hover · Focus · Loading · Disabled · Pressed | `:hover` · `:focus-visible` · `.is-loading` + `aria-busy` · `disabled` · `:active` |
+| Label | text | `.button__label` content |
+| Show Label | bool | omit `.button__label` (icon-only, so **add `aria-label`**) |
+| Show Left / Right Icon | bool | omit the `.button__icon` span |
+| Left / Right Icon | instance swap | swap the inline SVG |
+
+## Sizes
+
+<Canvas of={ButtonStories.Sizes} />
+
+| Size | Height | Padding (all sides) | Icon | Text style | Gap |
+| --- | --- | --- | --- | --- | --- |
+| `lg` | 64px | 20px `--space-5` | 24px | `text-base/medium` (16/24) | 4px |
+| `md` | 56px | 16px `--space-4` | 24px | `text-base/medium` (16/24) | 4px |
+| `sm` | 48px | 14px (no token) | 20px | `text-sm/medium` (14/20) | 4px |
+| `xs` | 40px | 10px (no token) | 20px | `text-sm/medium` (14/20) | 4px |
+| Link `md` | 24px | 0 | 24px | `text-base/medium` | 8px |
+| Link `sm` | 20px | 0 | 20px | `text-sm/medium` | 8px |
+
+Width hugs content. Radius is always 32px (`--radius-xl`), so every size is a full pill.
+
+## Variants & colors
+
+| Variant | Background | Text + icon |
+| --- | --- | --- |
+| Primary | `--color-primary` | `--color-primary-fg` |
+| Secondary | `--color-secondary` | `--color-secondary-fg` |
+| Ghost | transparent | `--color-secondary-fg` |
+| Link | none | `--color-secondary-fg` |
+
+Light: Primary = dark green / yellow text. Dark: Primary = yellow / dark text. Switching is automatic through the semantic tokens.
+
+## States
+
+<Canvas of={ButtonStories.States} />
+
+| State | Primary / Secondary | Ghost | Link | CSS |
+| --- | --- | --- | --- | --- |
+| Idle | variant bg | transparent | — | — |
+| Hover | bg + 10% `--color-bg` overlay | `--color-secondary` + 10% `--color-bg` | text + 10% `--color-bg` | `:hover` → `color-mix(in srgb, <bg>, var(--color-bg) 10%)` |
+| Focus | variant bg + 4px ring | `--color-secondary` + 4px ring | ring 4px wide, 4px outside the content, radius 20px | `:focus-visible` → `box-shadow: var(--focus-default)` |
+| Pressed | opacity 70% | opacity 70% | opacity 70% | `:active` |
+| Disabled | opacity 50% | opacity 50% | opacity 50% | `disabled` attribute |
+| Loading | opacity 50%, spinner replaces left icon, right icon hidden | same | same | `.is-loading` + `aria-busy="true"` + `aria-disabled="true"` |
+
+Focus ring = Figma effect style `focus/default` (0 0 0 4px, `--color-ring`).
+
+## All variants
+
+<Canvas of={ButtonStories.AllVariants} />
+
+## Accessibility
+
+- Use `<button type="button">` for actions and `<a class="button …" href>` for navigation. Same classes, same look.
+- Icons are decorative (`aria-hidden="true"`). For an **icon-only** button, set `aria-label`.
+- Loading: keep the button in the DOM, set `aria-busy="true"` and `aria-disabled="true"`, and ignore clicks. Don't use `disabled`, so focus isn't lost.
+- Focus is only shown for keyboard users (`:focus-visible`).
+- Contrast: primary-fg on primary (yellow-400 on neutral-900) and secondary-fg on secondary pass WCAG AA for 14px+ medium text. Disabled/loading at 50% opacity are exempt.
+
+## Implementation notes
+
+- `sm`/`xs` padding (14px/10px) isn't bound to a spacing token in Figma, so it's hardcoded in rem.
+- Figma's hover is a stacked fill (base + `bg/90` layer). `color-mix()` gives the same color in one value.
+- The spinner is static in Figma. The rotation is added in code and slows down with `prefers-reduced-motion`.
+- The placeholder icon stands in for whatever icon is swapped in. Real icons should be single-color SVGs using `currentColor`.

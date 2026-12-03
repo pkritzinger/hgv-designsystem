@@ -1,0 +1,164 @@
+/*
+ * Calendar — Figma "Component/Calendar" (HGV - Design System, node 610:12727)
+ * Built from the Button component: requires components/button/button.css.
+ *
+ *   .calendar                         root (single month, 280px)
+ *   .calendar--range                  two months side by side (580px)
+ *     .calendar__month                one month column (header + grid)
+ *     .calendar__header               nav + month/year
+ *     .calendar__grid                 <table role="grid">, 7 × 40px columns
+ *       .calendar__weekday            weekday label (Su, Mo, …)
+ *       .calendar__day                <td> cell — range background lives here
+ *         .is-range-body              in range           (Figma: Active Body)
+ *         .is-range-start / -end      first / last day   (Figma: Active Head / Active Tail)
+ *         .is-selected                single selected day (Figma: Active)
+ *         .is-outside                 day from prev/next month (50% opacity)
+ *       .calendar__day-button         the day itself = .button--ghost / .button--primary, size xs
+ */
+
+.calendar {
+  --calendar-cell: 2.5rem; /* 40px day cell */
+  --calendar-weekday-height: 2rem; /* 32px */
+  --calendar-range-bg: var(--color-secondary);
+
+  display: inline-flex;
+  flex-direction: column;
+  gap: var(--space-5); /* 20px header → grid */
+  width: calc(var(--calendar-cell) * 7); /* 280px */
+  font-family: var(--font-body);
+}
+
+/* All header icons (chevrons) are muted */
+.calendar .button__icon {
+  color: var(--color-muted-fg);
+}
+
+/* ───────── Header (single month) ───────── */
+.calendar__header {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--calendar-cell);
+}
+
+.calendar__pickers {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4); /* 16px between month and year picker */
+}
+
+/* Icon-only nav button: ghost xs → 40 × 40 */
+.calendar__nav {
+  width: var(--calendar-cell);
+  height: var(--calendar-cell);
+  padding: 0;
+}
+
+/* ───────── Range layout (two months) ───────── */
+.calendar--range {
+  flex-direction: row;
+  gap: var(--space-5); /* 20px between months */
+  width: auto;
+}
+
+.calendar__month {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  width: calc(var(--calendar-cell) * 7);
+}
+
+.calendar__month .calendar__header {
+  justify-content: center;
+}
+
+.calendar__month .calendar__nav {
+  position: absolute;
+  top: 0;
+}
+.calendar__month .calendar__nav--prev {
+  left: 0;
+}
+.calendar__month .calendar__nav--next {
+  right: 0;
+}
+
+.calendar__title {
+  margin: 0;
+  font-size: var(--text-sm);
+  line-height: var(--text-sm-lh);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-secondary-fg);
+}
+
+/* ───────── Grid ───────── */
+.calendar__grid {
+  width: 100%;
+  border-collapse: collapse;
+  border-spacing: 0;
+  table-layout: fixed;
+}
+
+.calendar__weekday {
+  height: var(--calendar-weekday-height);
+  padding: 0;
+  font-size: var(--text-xs);
+  line-height: var(--text-xs-lh);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-muted-fg);
+  text-align: center;
+}
+
+.calendar__day {
+  position: relative;
+  width: var(--calendar-cell);
+  height: var(--calendar-cell);
+  padding: 0;
+  text-align: center;
+}
+
+/* Day button = Button ghost/primary xs, forced into a 40px circle */
+.calendar__day-button {
+  position: relative;
+  z-index: 1;
+  width: var(--calendar-cell);
+  height: var(--calendar-cell);
+  padding: 0;
+}
+.calendar__day-button:focus-visible,
+.calendar__day-button.is-focus {
+  z-index: 2; /* ring sits above neighbouring cells */
+}
+
+/* ───────── Range ───────── */
+/* Body: the whole cell is filled */
+.calendar__day.is-range-body {
+  background: var(--calendar-range-bg);
+}
+
+/* Head / tail: half the cell is filled toward the range, the day itself is a primary circle */
+.calendar__day.is-range-start::before,
+.calendar__day.is-range-end::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  background: var(--calendar-range-bg);
+}
+.calendar__day.is-range-start::before {
+  right: 0;
+}
+.calendar__day.is-range-end::before {
+  left: 0;
+}
+/* Start and end on the same day → no trail */
+.calendar__day.is-range-start.is-range-end::before {
+  content: none;
+}
+
+/* Days outside the current month */
+.calendar__day.is-outside .calendar__day-button {
+  opacity: 0.5;
+}

@@ -1,0 +1,369 @@
+/*
+ * HGV Design System — design tokens
+ * Source: Figma "HGV - Design System" → Variables + Styles (synced 2026-12-03)
+ *
+ * Layers
+ *   1. Primitives   Figma collection "Colors"            → --neutral-*, --yellow-*, --destructive-*, --white…
+ *   2. Semantic     Figma collections "Theme" + "Mode"   → --color-*   (light on :root, dark on [data-theme="dark"])
+ *   3. Scales       Figma "Spacing", "Theme" (radius, text, breakpoints), "Typography"
+ *   4. Effects      Figma effect + paint styles          → --shadow-*, --focus-*, --gradient-*
+ *
+ * Naming: Figma `base/card-fg` → CSS `--color-card-fg`; Figma `neutral/500` → `--neutral-500`.
+ * Rule: components use SEMANTIC tokens (--color-*) only. Primitives exist to define semantics.
+ * Units: rem (1rem = 16px). Original px value noted in comments.
+ */
+
+/* ───────────────────────── 1. Primitives (Figma: Colors) ───────────────────────── */
+:root {
+  --white: #ffffff;
+  --white-60: #ffffff99;
+  --white-80: #ffffffcc;
+  --black: #000000;
+  --transparent: #ffffff00;
+
+  --neutral-50: #f4f5f6;
+  --neutral-100: #e4e8e6;
+  --neutral-200: #c6d2ce;
+  --neutral-300: #a3b8b0;
+  --neutral-400: #799a8e;
+  --neutral-500: #5a7c71;
+  --neutral-600: #436057;
+  --neutral-700: #35504a;
+  --neutral-800: #2b4542;
+  --neutral-900: #203734;
+  --neutral-950: #102321;
+
+  --yellow-50: #fefee8;
+  --yellow-100: #fefec3;
+  --yellow-200: #fef98a;
+  --yellow-300: #fdef47;
+  --yellow-400: #fadf18;
+  --yellow-500: #eac508;
+  --yellow-600: #ca9a04;
+  --yellow-700: #a16f07;
+  --yellow-800: #85570e;
+  --yellow-900: #714712;
+  --yellow-950: #422506;
+
+  --destructive-50: #fef2f2;
+  --destructive-100: #ffe2e2;
+  --destructive-200: #ffc9c9;
+  --destructive-300: #ffa2a2;
+  --destructive-400: #ff6467;
+  --destructive-500: #fb2c36;
+  --destructive-600: #e7000b;
+  --destructive-700: #c10007;
+  --destructive-800: #9f0712;
+  --destructive-900: #82181a;
+  --destructive-950: #460809;
+}
+
+/* ───────────────────────── 2. Semantic colors — Light (Figma: Mode → Light) ───────────────────────── */
+:root,
+[data-theme='light'] {
+  color-scheme: light;
+
+  --color-bg: var(--neutral-100);
+  --color-fg: var(--neutral-950);
+  --color-border: var(--neutral-200);
+
+  --color-primary: var(--neutral-900);
+  --color-primary-fg: var(--yellow-400);
+  --color-primary-muted: var(--neutral-400);
+
+  --color-secondary: var(--neutral-200);
+  --color-secondary-fg: var(--neutral-950);
+
+  --color-accent: var(--neutral-100);
+  --color-accent-fg: var(--neutral-900);
+
+  --color-muted: var(--neutral-50);
+  --color-muted-fg: var(--neutral-600);
+  --color-dimmed-fg: var(--neutral-400);
+
+  --color-card: var(--white);
+  --color-card-fg: var(--neutral-950);
+  --color-card-border: var(--neutral-100);
+
+  --color-popover: var(--white);
+  --color-popover-fg: var(--neutral-950);
+
+  --color-elevated: var(--neutral-100);
+  --color-elevated-fg: var(--neutral-700);
+
+  --color-input: var(--neutral-50);
+  --color-input-accent: var(--white);
+
+  --color-emphasized: var(--yellow-500);
+  --color-deco: var(--neutral-200);
+
+  --color-destructive: color-mix(in srgb, var(--destructive-600) 5%, transparent);
+  --color-destructive-fg: var(--destructive-600);
+
+  --color-ring: var(--neutral-300);
+  --color-ring-input: var(--neutral-200);
+  --color-ring-primary: var(--neutral-300);
+  --color-ring-offset: var(--color-bg);
+
+  --color-backdrop: color-mix(in srgb, var(--neutral-950) 40%, transparent);
+  --color-box-shadow: color-mix(in srgb, var(--neutral-950) 5%, transparent);
+  --color-box-shadow-outline: color-mix(in srgb, var(--neutral-950) 5%, transparent);
+
+  --color-chart-1: var(--neutral-900);
+  --color-chart-2: #3b7ace;
+  --color-chart-3: #de96c7;
+  --color-chart-4: #bd764d;
+  --color-chart-5: #8ebd4d;
+  --color-chart-comparison-opacity: 50%;
+  --color-chart-benchmark: var(--yellow-600);
+
+  --color-tab-bar-bg: color-mix(in srgb, var(--neutral-950) 10%, transparent);
+  --color-tab-bar-border: var(--transparent);
+  --color-image-border: var(--transparent);
+  --color-image-fg: var(--white);
+  --color-image-muted-fg: var(--white-60);
+}
+
+/* ───────────────────────── 2. Semantic colors — Dark (Figma: Mode → Dark) ───────────────────────── */
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  --color-bg: var(--neutral-950);
+  --color-fg: var(--neutral-50);
+  --color-border: var(--neutral-800);
+
+  --color-primary: var(--yellow-400);
+  --color-primary-fg: var(--neutral-950);
+  --color-primary-muted: var(--yellow-100);
+
+  --color-secondary: var(--neutral-800);
+  --color-secondary-fg: var(--neutral-50);
+
+  --color-accent: var(--neutral-700);
+  --color-accent-fg: var(--neutral-50);
+
+  --color-muted: var(--neutral-800);
+  --color-muted-fg: var(--neutral-300);
+  --color-dimmed-fg: var(--neutral-500);
+
+  --color-card: var(--neutral-900);
+  --color-card-fg: var(--neutral-50);
+  --color-card-border: var(--neutral-700);
+
+  --color-popover: var(--neutral-800);
+  --color-popover-fg: var(--neutral-50);
+
+  --color-elevated: var(--neutral-600);
+  --color-elevated-fg: var(--neutral-200);
+
+  --color-input: var(--neutral-900);
+  --color-input-accent: var(--neutral-800);
+
+  --color-emphasized: var(--yellow-400);
+  --color-deco: var(--yellow-400);
+
+  --color-destructive: color-mix(in srgb, var(--destructive-600) 5%, transparent);
+  --color-destructive-fg: var(--destructive-400);
+
+  --color-ring: var(--neutral-600);
+  --color-ring-input: var(--neutral-700);
+  --color-ring-primary: color-mix(in srgb, var(--yellow-400) 30%, transparent);
+  --color-ring-offset: var(--color-bg);
+
+  --color-backdrop: color-mix(in srgb, var(--black) 40%, transparent);
+  --color-box-shadow: var(--transparent);
+  --color-box-shadow-outline: var(--neutral-800);
+
+  --color-chart-1: var(--yellow-400);
+  --color-chart-2: #77a7e8;
+  --color-chart-3: #de96c7;
+  --color-chart-4: #bd764d;
+  --color-chart-5: #b4d18c;
+  --color-chart-comparison-opacity: 40%;
+  --color-chart-benchmark: var(--yellow-700);
+
+  --color-tab-bar-bg: color-mix(in srgb, var(--white) 15%, transparent);
+  --color-tab-bar-border: color-mix(in srgb, var(--white) 20%, transparent);
+  --color-image-border: color-mix(in srgb, var(--white) 20%, transparent);
+  --color-image-fg: var(--white);
+  --color-image-muted-fg: var(--white-60);
+}
+
+/* Derived semantic colors — identical formula in both modes, so defined once on every theme scope. */
+:root,
+[data-theme] {
+  /* Figma base/primary/0 and base/primary/20 → primary at 0% / 20% opacity */
+  --color-primary-0: color-mix(in srgb, var(--color-primary) 0%, transparent);
+  --color-primary-20: color-mix(in srgb, var(--color-primary) 20%, transparent);
+
+  /* Figma base/chart-N-comparison → chart-N at 50% (light) / 40% (dark) */
+  --color-chart-1-comparison: color-mix(in srgb, var(--color-chart-1) var(--color-chart-comparison-opacity), transparent);
+  --color-chart-2-comparison: color-mix(in srgb, var(--color-chart-2) var(--color-chart-comparison-opacity), transparent);
+  --color-chart-3-comparison: color-mix(in srgb, var(--color-chart-3) var(--color-chart-comparison-opacity), transparent);
+  --color-chart-4-comparison: color-mix(in srgb, var(--color-chart-4) var(--color-chart-comparison-opacity), transparent);
+  --color-chart-5-comparison: color-mix(in srgb, var(--color-chart-5) var(--color-chart-comparison-opacity), transparent);
+
+  /*
+   * Figma fg/N and bg/N — NOTE the inverted scale: N = how TRANSPARENT the color is.
+   * fg/5 = fg at 95% opacity, fg/50 = 50%, fg/95 = 5%, fg/100 = fully transparent. fg/0 = solid fg.
+   */
+  --color-fg-0: var(--color-fg);
+  --color-fg-5: color-mix(in srgb, var(--color-fg) 95%, transparent);
+  --color-fg-10: color-mix(in srgb, var(--color-fg) 90%, transparent);
+  --color-fg-20: color-mix(in srgb, var(--color-fg) 80%, transparent);
+  --color-fg-30: color-mix(in srgb, var(--color-fg) 70%, transparent);
+  --color-fg-40: color-mix(in srgb, var(--color-fg) 60%, transparent);
+  --color-fg-50: color-mix(in srgb, var(--color-fg) 50%, transparent);
+  --color-fg-60: color-mix(in srgb, var(--color-fg) 40%, transparent);
+  --color-fg-70: color-mix(in srgb, var(--color-fg) 30%, transparent);
+  --color-fg-80: color-mix(in srgb, var(--color-fg) 20%, transparent);
+  --color-fg-90: color-mix(in srgb, var(--color-fg) 10%, transparent);
+  --color-fg-95: color-mix(in srgb, var(--color-fg) 5%, transparent);
+  --color-fg-100: color-mix(in srgb, var(--color-fg) 0%, transparent);
+
+  --color-bg-0: var(--color-bg);
+  --color-bg-5: color-mix(in srgb, var(--color-bg) 95%, transparent);
+  --color-bg-10: color-mix(in srgb, var(--color-bg) 90%, transparent);
+  --color-bg-20: color-mix(in srgb, var(--color-bg) 80%, transparent);
+  --color-bg-30: color-mix(in srgb, var(--color-bg) 70%, transparent);
+  --color-bg-40: color-mix(in srgb, var(--color-bg) 60%, transparent);
+  --color-bg-50: color-mix(in srgb, var(--color-bg) 50%, transparent);
+  --color-bg-60: color-mix(in srgb, var(--color-bg) 40%, transparent);
+  --color-bg-70: color-mix(in srgb, var(--color-bg) 30%, transparent);
+  --color-bg-80: color-mix(in srgb, var(--color-bg) 20%, transparent);
+  --color-bg-90: color-mix(in srgb, var(--color-bg) 10%, transparent);
+  --color-bg-95: color-mix(in srgb, var(--color-bg) 5%, transparent);
+  --color-bg-100: color-mix(in srgb, var(--color-bg) 0%, transparent);
+
+  /* Effects (Figma effect styles). Shadow colors use the semantic box-shadow tokens so they adapt to dark mode. */
+  --shadow-sm:
+    0 2px 4px 0 var(--color-box-shadow),
+    0 1px 2px 0 var(--color-box-shadow),
+    0 0 0 1px var(--color-box-shadow-outline);
+  --shadow-md:
+    0 8px 16px 0 var(--color-box-shadow),
+    0 4px 8px 0 var(--color-box-shadow),
+    0 2px 4px 0 var(--color-box-shadow),
+    0 1px 2px 0 var(--color-box-shadow),
+    0 0 0 1px var(--color-box-shadow-outline);
+  --shadow-lg:
+    0 24px 40px 0 var(--color-box-shadow),
+    0 16px 24px 0 var(--color-box-shadow),
+    0 8px 16px 0 var(--color-box-shadow),
+    0 4px 8px 0 var(--color-box-shadow),
+    0 2px 4px 0 var(--color-box-shadow),
+    0 1px 2px 0 var(--color-box-shadow),
+    0 0 0 1px var(--color-box-shadow-outline);
+
+  /* Focus rings (Figma focus/default, focus/input, focus/primary): 4px solid spread, no blur */
+  --focus-default: 0 0 0 4px var(--color-ring);
+  --focus-input: 0 0 0 4px var(--color-ring-input);
+  --focus-primary: 0 0 0 4px var(--color-ring-primary);
+}
+
+/* ───────────────────────── 3. Scales ───────────────────────── */
+:root {
+  /* Spacing (Figma: Spacing) — name = Tailwind-style step, 1 step = 4px */
+  --space-0: 0;
+  --space-1: 0.25rem;  /*   4px */
+  --space-2: 0.5rem;   /*   8px */
+  --space-3: 0.75rem;  /*  12px */
+  --space-4: 1rem;     /*  16px */
+  --space-5: 1.25rem;  /*  20px */
+  --space-6: 1.5rem;   /*  24px */
+  --space-7: 1.75rem;  /*  28px */
+  --space-8: 2rem;     /*  32px */
+  --space-9: 2.25rem;  /*  36px */
+  --space-10: 2.5rem;  /*  40px */
+  --space-11: 2.75rem; /*  44px */
+  --space-12: 3rem;    /*  48px */
+  --space-14: 3.5rem;  /*  56px */
+  --space-16: 4rem;    /*  64px */
+  --space-20: 5rem;    /*  80px */
+  --space-24: 6rem;    /*  96px */
+  --space-28: 7rem;    /* 112px */
+  --space-32: 8rem;    /* 128px */
+  --space-36: 9rem;    /* 144px */
+  --space-40: 10rem;   /* 160px */
+  --space-44: 11rem;   /* 176px */
+  --space-48: 12rem;   /* 192px */
+  --space-52: 13rem;   /* 208px */
+  --space-56: 14rem;   /* 224px */
+  --space-60: 15rem;   /* 240px */
+  --space-64: 16rem;   /* 256px */
+  --space-72: 18rem;   /* 288px */
+  --space-80: 20rem;   /* 320px */
+  --space-96: 24rem;   /* 384px */
+
+  /* Radius (Figma: Theme → radius/*) */
+  --radius-sm: 0.5rem;  /*  8px */
+  --radius-md: 1rem;    /* 16px */
+  --radius-lg: 1.5rem;  /* 24px */
+  --radius-xl: 2rem;    /* 32px */
+  --radius-2xl: 2.5rem; /* 40px */
+
+  /* Font families (Figma: Theme → font/*) */
+  --font-heading: 'Massilia Trial', 'Massilia', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* Font weights (Figma: Theme → font-weight/*) */
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+
+  /* Type scale (Figma: Theme → text/*) — size / line-height */
+  --text-xs: 0.75rem;     --text-xs-lh: 1rem;        /* 12 / 16 */
+  --text-sm: 0.875rem;    --text-sm-lh: 1.25rem;     /* 14 / 20 */
+  --text-base: 1rem;      --text-base-lh: 1.5rem;    /* 16 / 24 */
+  --text-lg: 1.25rem;     --text-lg-lh: 1.75rem;     /* 20 / 28 */
+  --text-xl: 1.5rem;      --text-xl-lh: 2rem;        /* 24 / 32 */
+  --text-2xl: 2rem;       --text-2xl-lh: 2.25rem;    /* 32 / 36 */
+  --text-3xl: 2.5rem;     --text-3xl-lh: 2.5rem;     /* 40 / 40 */
+  --text-4xl: 3.25rem;    --text-4xl-lh: 3.25rem;    /* 52 / 52 */
+  --text-5xl: 4rem;       --text-5xl-lh: 4rem;       /* 64 / 64 */
+
+  /*
+   * Responsive headings (Figma: Typography collection, modes Mobile / Desktop).
+   * Mobile values here; Desktop values in the media query below.
+   */
+  --heading-sm: var(--text-xl);   --heading-sm-lh: var(--text-xl-lh);
+  --heading-md: var(--text-2xl);  --heading-md-lh: var(--text-2xl-lh);
+  --heading-lg: var(--text-3xl);  --heading-lg-lh: var(--text-3xl-lh);
+  --heading-xl: var(--text-4xl);  --heading-xl-lh: var(--text-4xl-lh);
+  --heading-2xl: var(--text-5xl); --heading-2xl-lh: var(--text-5xl-lh);
+
+  /*
+   * Breakpoints (Figma: Theme → breakpoint/*). CSS variables can't be used inside @media,
+   * so these are reference values — use the literal px in media queries.
+   * sm 640 · md 768 · lg 1024 · xl 1280 · 2xl 1536
+   */
+  --breakpoint-sm: 640px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1280px;
+  --breakpoint-2xl: 1536px;
+
+  /* Gradients (Figma paint styles "gradient" / "image-gradient") — neutral-100 fading in, eased */
+  --gradient-fade: linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--neutral-100) 0%, transparent) 0%,
+    color-mix(in srgb, var(--neutral-100) 10%, transparent) 10%,
+    color-mix(in srgb, var(--neutral-100) 30%, transparent) 22%,
+    color-mix(in srgb, var(--neutral-100) 50%, transparent) 32%,
+    color-mix(in srgb, var(--neutral-100) 70%, transparent) 45%,
+    color-mix(in srgb, var(--neutral-100) 80%, transparent) 55%,
+    color-mix(in srgb, var(--neutral-100) 90%, transparent) 70%,
+    color-mix(in srgb, var(--neutral-100) 95%, transparent) 85%,
+    var(--neutral-100) 100%
+  );
+}
+
+/* Desktop heading sizes (Figma Typography mode "Desktop") — applied from md (768px) up */
+@media (min-width: 768px) {
+  :root {
+    --heading-sm: var(--text-2xl);  --heading-sm-lh: var(--text-2xl-lh);
+    --heading-md: var(--text-3xl);  --heading-md-lh: var(--text-3xl-lh);
+    --heading-lg: var(--text-4xl);  --heading-lg-lh: var(--text-4xl-lh);
+    --heading-xl: var(--text-5xl);  --heading-xl-lh: var(--text-5xl-lh);
+    --heading-2xl: var(--text-5xl); --heading-2xl-lh: var(--text-5xl-lh);
+  }
+}
