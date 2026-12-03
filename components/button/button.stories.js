@@ -51,6 +51,7 @@ export const renderButton = ({
 export default {
   title: 'Components/Button',
   tags: ['!autodocs'], // docs page comes from button.mdx
+  excludeStories: /^render[A-Z]/, // renderButton() is a helper, not a story
   render: (args) => renderButton(args),
   parameters: {
     design: { type: 'figma', url: FIGMA },

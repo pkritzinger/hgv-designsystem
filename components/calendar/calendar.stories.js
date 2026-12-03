@@ -156,6 +156,7 @@ const dayCell = (cls, primary, n) =>
 export default {
   title: 'Components/Calendar',
   tags: ['!autodocs'], // docs page comes from calendar.mdx
+  excludeStories: /^render[A-Z]/, // renderCalendar() is a helper, not a story
   render: (args) => renderCalendar(args),
   parameters: { design: { type: 'figma', url: FIGMA }, layout: 'centered' },
   argTypes: {
